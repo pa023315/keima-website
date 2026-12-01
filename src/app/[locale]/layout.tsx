@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import Script from "next/script";
 import type { ReactNode } from "react";
 
 import { cjk, latin } from "@/lib/fonts";
@@ -37,7 +38,19 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
 
   return (
     <html lang={locale} className={`${latin.variable} ${cjk.variable}`}>
-      <body>{children}</body>
+      <body>
+        {children}
+        <Script src="https://www.googletagmanager.com/gtag/js?id=G-09SQ6EHG7B" />
+        <Script id="keima-google-analytics">{`
+          window.dataLayer = window.dataLayer || [];
+          function gtag() { window.dataLayer.push(arguments); }
+          gtag("js", new Date());
+          gtag("config", "G-09SQ6EHG7B", {
+            allow_google_signals: false,
+            allow_ad_personalization_signals: false
+          });
+        `}</Script>
+      </body>
     </html>
   );
 }
