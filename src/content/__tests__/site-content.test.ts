@@ -35,8 +35,8 @@ describe("siteContent", () => {
       home: "首頁",
       about: "關於桂馬",
       approach: "合作方式",
-      "in-motion": "進行中專案",
-      profile: "顧問介紹",
+      "in-motion": "專案",
+      profile: "負責人",
       contact: "聯繫",
     });
     expect(zh.about.display).toBe("WE CONNECT\nIDEAS,\nPEOPLE\nAND\nPOSSIBILITIES.");
