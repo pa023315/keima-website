@@ -1,17 +1,11 @@
-import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
 import { cjk, latin } from "@/lib/fonts";
+import { createSiteMetadata } from "@/lib/site-metadata";
 
 import "../globals.css";
 
-export const metadata: Metadata = {
-  metadataBase: new URL("https://keima.tw"),
-  robots: {
-    index: false,
-    follow: false,
-  },
-};
+export const metadata = createSiteMetadata("zh-TW");
 
 export default function EntryLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (

@@ -2,6 +2,15 @@ import { expect, test } from "@playwright/test";
 
 const locales = ["zh-TW", "en"] as const;
 
+test("root entry allows indexing and points to the Chinese canonical page", async ({ request }) => {
+  const response = await request.get("/");
+
+  expect(response.ok()).toBeTruthy();
+  const html = await response.text();
+  expect(html).toContain('<meta name="robots" content="index, follow"');
+  expect(html).toContain('<link rel="canonical" href="https://keima.tw/zh-TW/"');
+});
+
 for (const locale of locales) {
   test(`${locale} renders the complete one-page shell`, async ({ page }) => {
     const errors: string[] = [];
